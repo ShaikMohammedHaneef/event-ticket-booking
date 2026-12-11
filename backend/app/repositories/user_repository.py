@@ -1,5 +1,6 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+import uuid
 
 from app.models.user import User
 
@@ -17,3 +18,8 @@ class UserRepository:
         db.commit()
         db.refresh(user)
         return user
+
+    @staticmethod
+    def get_by_id(db: Session, user_id: str):
+        statement = select(User).where(User.id == uuid.UUID(user_id))
+        return db.scalar(statement)

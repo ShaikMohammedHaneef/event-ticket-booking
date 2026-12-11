@@ -37,3 +37,24 @@ class UserResponse(BaseModel):
     email: str
     role: str
     created_at: datetime
+
+class LoginRequest(BaseModel):
+    email: str = Field(max_length=255)
+    password: str = Field(min_length=1)
+
+    @field_validator("email", mode="before")
+    @classmethod
+    def validate_email(cls, value: str) -> str:
+        if not isinstance(value, str):
+            raise ValueError("Email must be a string")
+
+        value = value.strip()
+
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", value):
+            raise ValueError("Invalid email address")
+
+        return value
+
+class LoginResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
