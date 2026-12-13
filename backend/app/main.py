@@ -1,5 +1,5 @@
 import app.models
-from app.db.database import Base, engine
+from app.db.database import Base, engine, SessionLocal
 
 from fastapi import FastAPI
 from app.routers.auth_router import auth_router
@@ -7,6 +7,7 @@ from app.routers.user_router import user_router
 from app.routers.admin_router import admin_router
 from app.routers.event_router import event_router
 from app.routers.booking_router import booking_router
+from app.db.seed import seed_admin
 
 
 
@@ -27,5 +28,12 @@ app.include_router(booking_router)
 
 
 @app.on_event("startup")
-def create_tables():
+def initialize_database():
     Base.metadata.create_all(bind=engine)
+
+    db = SessionLocal()
+
+    try:
+        seed_admin(db)
+    finally:
+        db.close()

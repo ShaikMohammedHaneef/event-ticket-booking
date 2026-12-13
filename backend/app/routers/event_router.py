@@ -7,13 +7,13 @@ from datetime import datetime
 
 from app.db.database import get_db
 from app.core.security import require_role, get_current_user
-from app.schemas.event_schema import (
+from app.services.schemas.event_schema import (
     EventCreateRequest,
     EventResponse,
     EventUpdateRequest,
     AddSeatsRequest,
 )
-from app.schemas.booking_schema import BookingCreateRequest, BookingResponse
+from app.services.schemas.booking_schema import BookingCreateRequest, BookingResponse
 from app.services.booking_service import BookingService
 from app.services.event_service import EventService
 from app.models.user import User

@@ -4,11 +4,10 @@ from sqlalchemy.orm import Session
 from app.models.user import User
 from app.repositories.user_repository import UserRepository
 from app.core.security import verify_password, create_access_token, hash_password 
-from app.schemas.auth_schema import RegisterRequest, LoginRequest
+from app.services.schemas.auth_schema import RegisterRequest, LoginRequest
 
 
 class AuthService:
-
     @staticmethod
     def register_user(db: Session, user_data: RegisterRequest):
 

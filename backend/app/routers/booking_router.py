@@ -5,7 +5,7 @@ from uuid import UUID
 from app.db.database import get_db
 from app.core.security import get_current_user
 from app.models.user import User
-from app.schemas.booking_schema import MyBookingResponse, BookingResponse
+from app.services.schemas.booking_schema import MyBookingResponse, BookingResponse
 from app.services.booking_service import BookingService
 
 booking_router = APIRouter(

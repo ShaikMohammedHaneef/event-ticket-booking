@@ -6,8 +6,8 @@ from decimal import Decimal
 from uuid import UUID
 from app.models.event import Event
 from app.repositories.event_repository import EventRepository
-from app.schemas.event_schema import EventCreateRequest
-from app.schemas.event_schema import EventUpdateRequest
+from app.services.schemas.event_schema import EventCreateRequest
+from app.services.schemas.event_schema import EventUpdateRequest
 
 
 class EventService:
