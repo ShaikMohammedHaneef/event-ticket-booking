@@ -20,7 +20,7 @@ function MyBookingsPage() {
     try {
       const token = localStorage.getItem("access_token");
 
-      const response = await axios.post(
+      const response = await api.post(
         `/api/bookings/${bookingId}/cancel`,
         {},
         {
@@ -47,7 +47,7 @@ function MyBookingsPage() {
       try {
         const token = localStorage.getItem("access_token");
 
-        const response = await axios.get("/api/bookings/me", {
+        const response = await api.get("/api/bookings/me", {
           headers: {
             Authorization: `Bearer ${token}`,
           },

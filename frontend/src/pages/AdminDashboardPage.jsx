@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../services/api";
 import EventForm from "../components/admin/EventForm";
 import AddSeatsDialog from "../components/admin/AddSeatsDialog";
 
@@ -18,7 +18,7 @@ function AdminDashboardPage() {
   useEffect(() => {
     async function fetchEvents() {
       try {
-        const response = await axios.get("/api/events");
+        const response = await api.get("/api/events");
         setEvents(response.data);
       } catch (error) {
         setError(error.response?.data?.detail || "Failed to load events");
@@ -56,7 +56,7 @@ function AdminDashboardPage() {
       };
 
       if (selectedEvent) {
-        const response = await axios.put(
+        const response = await api.put(
           `/api/events/${selectedEvent.id}`,
           payload,
           config,
@@ -68,7 +68,7 @@ function AdminDashboardPage() {
           ),
         );
       } else {
-        const response = await axios.post("/api/events", payload, config);
+        const response = await api.post("/api/events", payload, config);
 
         setEvents((current) => [...current, response.data]);
       }
@@ -92,7 +92,7 @@ function AdminDashboardPage() {
 
       const token = localStorage.getItem("access_token");
 
-      await axios.delete(`/api/events/${event.id}`, {
+      await api.delete(`/api/events/${event.id}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -110,7 +110,7 @@ function AdminDashboardPage() {
 
       const token = localStorage.getItem("access_token");
 
-      const response = await axios.post(
+      const response = await api.post(
         `/api/events/${selectedEvent.id}/add-seats`,
         { seats },
         {

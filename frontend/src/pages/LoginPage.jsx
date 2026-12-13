@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import AuthBranding from "../components/AuthBranding";
 
@@ -54,13 +54,13 @@ function LoginPage() {
     setLoading(true);
 
     try {
-      const response = await axios.post("/api/auth/login", formData);
+      const response = await api.post("/api/auth/login", formData);
 
       const token = response.data.access_token;
 
       localStorage.setItem("access_token", token);
 
-      const userResponse = await axios.get("/api/auth/me", {
+      const userResponse = await api.get("/api/auth/me", {
         headers: {
           Authorization: `Bearer ${token}`,
         },

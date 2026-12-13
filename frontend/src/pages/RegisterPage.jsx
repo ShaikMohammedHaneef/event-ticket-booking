@@ -63,7 +63,7 @@ function RegisterPage() {
     setLoading(true)
 
     try {
-      await axios.post('/api/auth/register', formData)
+      await api.post('/api/auth/register', formData)
 
       setMessage('Registration successful! Your account has been created.')
       setFormData({

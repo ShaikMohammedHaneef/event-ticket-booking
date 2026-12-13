@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import api from "../services/api";
 
 function BookingDialog({ event, onClose }) {
   const [quantity, setQuantity] = useState(1);
@@ -31,7 +31,7 @@ function BookingDialog({ event, onClose }) {
     try {
       const token = localStorage.getItem("access_token");
 
-      await axios.post(
+      await api.post(
         `/api/events/${event.id}/book`,
         { tickets: quantity },
         {
