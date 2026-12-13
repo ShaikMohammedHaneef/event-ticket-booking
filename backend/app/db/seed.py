@@ -1,3 +1,4 @@
+
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
@@ -13,11 +14,7 @@ def seed_admin(db: Session):
     )
 
     if existing_admin:
-        existing_admin.password_hash = hash_password(
-            settings.EVENT_ADMIN_PASSWORD
-        )
-        db.commit()
-        print("Admin password updated successfully.")
+        print("Admin account already exists. Skipping seeding.")
         return
 
     admin = User(
