@@ -4,26 +4,18 @@ import RegisterPage from "../pages/RegisterPage";
 import LoginPage from "../pages/LoginPage";
 import HomePage from "../pages/HomePage";
 import MainLayout from "../layouts/MainLayout";
+import MyBookingsPage from "../pages/MyBookingsPage";
 import { useAuth } from "../context/AuthContext";
+import AdminDashboardPage from "../pages/AdminDashboardPage";
 
 function DashboardPage({ role }) {
-  const navigate = useNavigate();
-  const { logout } = useAuth();
+  const { user } = useAuth();
 
-  function handleLogout() {
-    logout();
-    navigate("/login");
+  if (role === "ADMIN" && user?.role !== "ADMIN") {
+    return <p>Access denied</p>;
   }
 
-  return (
-    <div>
-      <h1>{role === "ADMIN" ? "Admin Dashboard" : "User Dashboard"}</h1>
-
-      <button type="button" onClick={handleLogout}>
-        Logout
-      </button>
-    </div>
-  );
+  return <AdminDashboardPage />;
 }
 
 function AppRoutes() {
@@ -38,12 +30,16 @@ function AppRoutes() {
       <Route element={<MainLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/dashboard" element={<HomePage />} />
+        <Route path="/bookings" element={<MyBookingsPage />} />
+      <Route
+        path="/admin/dashboard"
+        element={<DashboardPage role="ADMIN" />}
+      />
       </Route>
 
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/login" element={<LoginPage />} />
 
-      <Route path="/admin/dashboard" element={<DashboardPage role="ADMIN" />} />
     </Routes>
   );
 }

@@ -1,9 +1,13 @@
 import { CalendarDays, MapPin, Ticket, Users } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
 
-function EventCard({ event, onViewDetails,onBook }) {
+function EventCard({ event, onViewDetails, onBook }) {
   const eventStarted = new Date(event.starts_at) <= new Date();
   const soldOut = event.available_seats === 0;
   const bookingDisabled = eventStarted || soldOut;
+
+  const { user, loading } = useAuth();
+  const isLoggedIn = !!user;
 
   const eventDate = new Date(event.starts_at).toLocaleString("en-IN", {
     dateStyle: "medium",
@@ -62,19 +66,27 @@ function EventCard({ event, onViewDetails,onBook }) {
             type="button"
             onClick={() => onViewDetails(event)}
             aria-label={`View Details ${event.name}`}
-            className="flex-1 rounded-lg border border-blue-600 px-3 py-2.5 text-sm font-semibold text-blue-600 transition hover:bg-blue-50"
+            className="flex-1 rounded-lg border border-blue-600 bg-white px-3 py-2.5 text-sm font-semibold text-blue-600 transition hover:bg-blue-50"
           >
             View Details
           </button>
 
-          <button
-            type="button"
-            disabled={bookingDisabled}
-            onClick={() => onBook(event)}
-            className="..."
-          >
-            Book Tickets
-          </button>
+          <div className="group relative flex-1">
+            <button
+              type="button"
+              disabled={bookingDisabled || !isLoggedIn || loading}
+              onClick={() => onBook(event)}
+              className="w-full rounded-lg bg-blue-600 px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 hover:shadow-md disabled:cursor-not-allowed disabled:bg-gray-400 disabled:shadow-none"
+            >
+              Book Tickets
+            </button>
+
+            {!isLoggedIn && !loading && (
+              <span className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-gray-900 px-3 py-2 text-xs text-white opacity-0 transition group-hover:opacity-100">
+                Login to book
+              </span>
+            )}
+          </div>
         </div>
       </div>
     </article>

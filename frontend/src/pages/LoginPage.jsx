@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from 'axios'
-import { useAuth } from '../context/AuthContext'
-import AuthBranding from '../components/AuthBranding'
+import axios from "axios";
+import { useAuth } from "../context/AuthContext";
+import AuthBranding from "../components/AuthBranding";
 
 function LoginPage() {
   const [formData, setFormData] = useState({
@@ -16,7 +16,7 @@ function LoginPage() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const { setUser } = useAuth()
+  const { setUser } = useAuth();
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -93,10 +93,7 @@ function LoginPage() {
 
   return (
     <div className="min-h-screen bg-white lg:grid lg:grid-cols-2">
-
-
       <AuthBranding />
-      
 
       <section className="flex min-h-screen items-center justify-center px-6 py-12 sm:px-12">
         <div className="w-full max-w-md">
