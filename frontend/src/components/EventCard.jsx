@@ -1,6 +1,6 @@
 import { CalendarDays, MapPin, Ticket, Users } from "lucide-react";
 
-function EventCard({ event, onViewDetails }) {
+function EventCard({ event, onViewDetails,onBook }) {
   const eventStarted = new Date(event.starts_at) <= new Date();
   const soldOut = event.available_seats === 0;
   const bookingDisabled = eventStarted || soldOut;
@@ -70,7 +70,8 @@ function EventCard({ event, onViewDetails }) {
           <button
             type="button"
             disabled={bookingDisabled}
-            className="flex-1 rounded-lg bg-blue-600 px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-300"
+            onClick={() => onBook(event)}
+            className="..."
           >
             Book Tickets
           </button>

@@ -3,6 +3,7 @@ import { Search } from "lucide-react";
 
 import EventCard from "../components/EventCard";
 import EventDetails from "./EventDetails";
+import BookingDialog from "../components/BookingDialog";
 import { getEvents, searchEvents } from "../services/eventService";
 
 function HomePage() {
@@ -11,6 +12,8 @@ function HomePage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [category, setCategory] = useState("");
   const [selectedEvent, setSelectedEvent] = useState(null);
+
+  const [bookingEvent, setBookingEvent] = useState(null);
 
   async function fetchEvents() {
     setLoading(true);
@@ -142,6 +145,7 @@ function HomePage() {
                 key={event.id}
                 event={event}
                 onViewDetails={setSelectedEvent}
+                onBook={setBookingEvent}
               />
             ))}
           </div>
@@ -151,6 +155,10 @@ function HomePage() {
       <EventDetails
         event={selectedEvent}
         onClose={() => setSelectedEvent(null)}
+      />
+      <BookingDialog
+        event={bookingEvent}
+        onClose={() => setBookingEvent(null)}
       />
     </div>
   );
