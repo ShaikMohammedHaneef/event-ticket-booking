@@ -1,6 +1,6 @@
 # Event Ticket Booking System
 
-A full-stack event ticket booking application built as part of the Incubyte Software Craftsperson Apprentice assessment, following Test-Driven Development (TDD).
+A full-stack event ticket booking application built as part of assessment, following Test-Driven Development (TDD).
 
 ## Overview
 
