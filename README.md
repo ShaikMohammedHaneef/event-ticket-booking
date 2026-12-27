@@ -8,6 +8,13 @@ The Event Ticket Booking System allows users to discover upcoming events, search
 
 The application uses a React frontend, a Python FastAPI backend, and PostgreSQL for persistent data storage.
 
+## 🚀 Live Demo
+
+- **Frontend:** https://event-ticket-booking-five-beige.vercel.app/
+- **Backend API Docs:** https://event-ticket-booking-dvrk.onrender.com/docs
+
+> Note: The backend is hosted on Render's free tier and may take a little time to start when accessed after inactivity.
+
 ## Tech Stack
 
 **Frontend**
